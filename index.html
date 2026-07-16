@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solitario 2048 - Un juego web donde colocas cartas numeradas en columnas, fusionándolas para alcanzar 2048.">
+    <title>Solitario 2048</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header -->
+        <header id="game-header">
+            <h1 id="game-title">Solitario <span class="highlight">2048</span></h1>
+            <div id="header-controls">
+                <div id="score-panel">
+                    <span id="score-label">PUNTOS</span>
+                    <span id="score-value">0</span>
+                </div>
+                <button id="btn-restart" title="Reiniciar juego">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    Reiniciar
+                </button>
+            </div>
+        </header>
+
+        <!-- Deck / Next Card Area -->
+        <section id="deck-area">
+            <p id="deck-label">PRÓXIMA CARTA</p>
+            <div id="next-card" class="card" data-value="2">2</div>
+            <p id="deck-hint">Haz clic en una columna para colocarla</p>
+        </section>
+
+        <!-- Game Board -->
+        <section id="board">
+            <div class="column" id="col-0" data-col="0">
+                <div class="column-header">I</div>
+                <div class="column-cells" id="cells-0"></div>
+                <div class="column-drop-zone" data-col="0">
+                    <span class="drop-icon">&#8681;</span>
+                </div>
+            </div>
+            <div class="column" id="col-1" data-col="1">
+                <div class="column-header">II</div>
+                <div class="column-cells" id="cells-1"></div>
+                <div class="column-drop-zone" data-col="1">
+                    <span class="drop-icon">&#8681;</span>
+                </div>
+            </div>
+            <div class="column" id="col-2" data-col="2">
+                <div class="column-header">III</div>
+                <div class="column-cells" id="cells-2"></div>
+                <div class="column-drop-zone" data-col="2">
+                    <span class="drop-icon">&#8681;</span>
+                </div>
+            </div>
+            <div class="column" id="col-3" data-col="3">
+                <div class="column-header">IV</div>
+                <div class="column-cells" id="cells-3"></div>
+                <div class="column-drop-zone" data-col="3">
+                    <span class="drop-icon">&#8681;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <div id="game-over-overlay" class="hidden">
+            <div id="game-over-modal">
+                <h2 id="game-over-title">¡Juego Terminado!</h2>
+                <p id="game-over-message">La columna se ha desbordado.</p>
+                <p id="final-score-label">Puntuación Final</p>
+                <p id="final-score-value">0</p>
+                <button id="btn-play-again">Jugar de Nuevo</button>
+            </div>
+        </div>
+
+        <!-- Win notification (column cleared) -->
+        <div id="clear-notification" class="hidden">
+            <span>🎉 ¡Columna limpiada! ¡Alcanzaste 2048!</span>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
